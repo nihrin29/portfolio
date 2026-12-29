@@ -1,0 +1,27 @@
+<!-- one tile of the cat block print for the lavender blocks: small stamped cats in yellow.
+     Same idea as block-print.svg (the fish), just cats and the colours swapped. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
+  <defs>
+    <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="5"/>
+      <feDisplacementMap in="SourceGraphic" scale="2"/>
+    </filter>
+    <!-- the cat stamp: sitting, seen from the side, with its tail curling up -->
+    <g id="cat">
+      <ellipse cx="4" cy="14" rx="15" ry="17"/>
+      <circle cx="-6" cy="-12" r="10"/>
+      <path d="M-15 -16 L-14 -30 L-7 -20 Z"/>
+      <path d="M-4 -21 L2 -31 L4 -16 Z"/>
+      <path d="M17 26 Q34 20 28 0" fill="none" stroke="#e2b35a" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-10" cy="-13" r="1.8" fill="#8a72b6"/>
+    </g>
+  </defs>
+  <g filter="url(#rough)" fill="#e2b35a">
+    <!-- two cats in each tile, evenly set in a half-drop -->
+    <use href="#cat" transform="translate(55 55)"/>
+    <use href="#cat" transform="translate(165 165)"/>
+    <!-- small dots evenly in between -->
+    <circle cx="165" cy="55" r="3"/>
+    <circle cx="55" cy="165" r="3"/>
+  </g>
+</svg>

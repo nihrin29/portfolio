@@ -1,0 +1,29 @@
+<!-- one tile of a block-print ("chhapa") pattern: small stamped fish in dark lavender.
+     The tile repeats across the yellow. The "rough" filter makes the edges a bit uneven,
+     like ink pressed from a wooden block. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
+  <defs>
+    <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="3"/>
+      <feDisplacementMap in="SourceGraphic" scale="2"/>
+    </filter>
+
+    <!-- the fish stamp: body, tail, a fin on top, and an eye left uncoloured -->
+    <g id="fish">
+      <ellipse cx="0" cy="0" rx="22" ry="11"/>
+      <path d="M18 0 L34 -12 L31 0 L34 12 Z"/>
+      <path d="M-6 -9 Q2 -20 10 -9 Z"/>
+      <circle cx="-12" cy="-2" r="2.6" fill="#e2b35a"/>
+    </g>
+
+  </defs>
+
+  <g filter="url(#rough)" fill="#8a72b6">
+    <!-- two fish in each tile, evenly set in a half-drop like real block print -->
+    <use href="#fish" transform="translate(55 55) rotate(-12)"/>
+    <use href="#fish" transform="translate(165 165) rotate(-12)"/>
+    <!-- small dots evenly in between -->
+    <circle cx="165" cy="55" r="3"/>
+    <circle cx="55" cy="165" r="3"/>
+  </g>
+</svg>

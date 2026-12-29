@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nahrin · Portfolio</title>
+  <!-- Fonts: Fraunces (soft serif for headings) and Inter (clean text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- the "torn paper" filter: wobbles the edges of the letter so they look ripped by hand -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="torn" x="-5%" y="-5%" width="110%" height="110%">
+      <!-- feTurbulence makes random noise; feDisplacementMap uses it to push the edges in and out -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="4" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    <!-- the "liquify" filter: makes the room ripple and melt like water when you click.
+         transition.js turns the scale up from 0, so it starts sharp and melts more and more -->
+    <filter id="liquify" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence id="liquifyNoise" type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="3" result="waves" />
+      <feDisplacementMap id="liquifyMap" in="SourceGraphic" in2="waves" scale="0" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+
+  <!-- HOME: solid pastel panels side by side, like the aka portfolio -->
+  <section class="home">
+
+    <!-- left panel (lavender): who I am + the menu -->
+    <aside class="panel side">
+      <p class="small">nahrin<br>cse student &amp;<br>ai learner</p>
+      <span class="tag">ULAB · 2026</span>
+
+      <nav class="menu">
+        <a href="#about">about</a>
+        <a href="#projects">projects</a>
+        <a href="#sides">sides of me</a>
+        <a href="#contact">say hi</a>
+      </nav>
+    </aside>
+
+    <!-- two thin strips between the panels -->
+    <div class="strip pink"></div>
+    <div class="strip peach"></div>
+
+    <!-- main panel: my room. The yellow wall, me at my desk, and sunlight from a window -->
+    <main class="panel stage">
+      <!-- the desk carries on to the left edge, so it looks like one long table -->
+      <div class="desk"></div>
+
+      <!-- my drawing (its sweater was recoloured to a muted blue) -->
+      <img class="me" src="images/me-coding.webp" alt="Drawing of Nahrin with glasses, typing on a laptop">
+
+      <!-- the room is a little dim; the window light makes it bright where the sun falls -->
+      <div class="room-shade"></div>
+      <!-- window light + moving leaf shadows: drawn by light.js -->
+      <div class="window-light" id="windowLight"></div>
+
+      <!-- the hello, written on an old torn letter, stuck to the wall with two small bits of tape
+           (light.js makes the wind lift its bottom edge a little) -->
+      <div class="hello letter" id="letter">
+        <span class="tape tape-left" aria-hidden="true"></span>
+        <span class="tape tape-right" aria-hidden="true"></span>
+        <h1>Somewhere between <em>code</em>, songs &amp; fur babies.</h1>
+        <p>I build things with code, care a lot about how they look, and I'm slowly falling for AI.</p>
+      </div>
+    </main>
+  </section>
+
+  <!-- under the room: solid colour blocks in aka's colours, continuing the panels above,
+       with a hint to click the room. (The id is still "pond" so transition.js can hide it.) -->
+  <div class="pond" id="pond">
+    <div class="pond-khaki"></div>
+    <div class="strip pink"></div>
+    <div class="strip peach"></div>
+    <!-- one yellow block with the lavender fish print -->
+    <div class="pond-yellow"><p class="pond-hint">click the room &uarr;</p></div>
+  </div>
+
+  <!-- the water that the room melts into, with the leaf-fish drawn on a canvas (see transition.js) -->
+  <div class="water" id="water" aria-hidden="true">
+    <canvas id="waterCanvas"></canvas>
+    <!-- caustics: the moving net of light you see on the bottom of a pool on a sunny day.
+         It sits on top of the fish too, so the light dances over its back -->
+    <svg class="caustics" width="100%" height="100%">
+      <filter id="causticsFx" x="0" y="0" width="100%" height="100%">
+        <!-- "turbulence" noise has thin dark valleys; we turn those valleys into bright lines -->
+        <feTurbulence id="causticsNoise" type="turbulence" baseFrequency="0.011 0.016" numOctaves="2" seed="5" />
+        <feColorMatrix type="matrix" values="0 0 0 0 1   0 0 0 0 1   0 0 0 0 1   -16 0 0 0 2.5" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#causticsFx)" />
+    </svg>
+  </div>
+
+  <!-- PAGE 2: all my info. Same aka colours and the same torn-letter paper as page 1.
+       It is one long page; the menu jumps down to each part. -->
+  <section class="page2" id="page2">
+
+    <!-- top bar: small quiet text in the corners, like aka -->
+    <header class="p2-top">
+      <p class="small">nahrin<br>cse student &amp;<br>ai learner</p>
+      <span class="tag">ULAB · 2026</span>
+      <nav class="p2-menu">
+        <a href="#about">about</a>
+        <a href="#projects">projects</a>
+        <a href="#sides">sides of me</a>
+        <a href="#contact">say hi</a>
+      </nav>
+      <button class="back" id="back" type="button">&larr; back to the room</button>
+    </header>
+
+    <!-- ABOUT: one letter on a yellow wall -->
+    <div class="band band-yellow" id="about">
+      <article class="card letter tilt-left">
+        <span class="tape tape-left" aria-hidden="true"></span>
+        <span class="tape tape-right" aria-hidden="true"></span>
+        <p class="label">about</p>
+        <h2>The girl behind the <em>fish</em>.</h2>
+        <p>I'm a third-year Computer Science &amp; Engineering student at the University of Liberal Arts Bangladesh (ULAB).</p>
+        <p>For a long time I wasn't proud of my CS skills. Then I built my own GPT from scratch, and that changed how I see myself. Now AI is the thing I can't stop learning about.</p>
+        <p>I'm an introvert with a switch: quiet at first, then I talk a lot. I'm a good listener, and I love details.</p>
+        <p class="facts">English &amp; Bangla &middot; Dhaka, Bangladesh</p>
+      </article>
+
+      <article class="card letter tilt-right small-card">
+        <span class="tape tape-left" aria-hidden="true"></span>
+        <p class="label">what I use</p>
+        <ul class="skills">
+          <li><b>Code</b> Python, HTML, CSS, SQL, a little JavaScript</li>
+          <li><b>AI</b> PyTorch, transformers, fine-tuning, RAG</li>
+          <li><b>Web</b> Flask, SQLite, SQLAlchemy</li>
+          <li><b>Tools</b> Git, GitHub, VS Code, Kaggle, Trello</li>
+          <li><b>Learning</b> AI engineering, cybersecurity</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- PROJECTS: four letters taped on a grey-teal wall -->
+    <div class="band band-teal" id="projects">
+      <p class="band-title">projects</p>
+      <div class="cards">
+        <article class="card letter tilt-left">
+          <span class="tape tape-left" aria-hidden="true"></span><span class="tape tape-right" aria-hidden="true"></span>
+          <p class="label">01 &middot; 2026</p>
+          <h3>MiniGPT</h3>
+          <p>A 98.6M-parameter GPT language model I built and trained from scratch, following Karpathy's "Let's build GPT".</p>
+          <p class="chips"><span>Python</span><span>PyTorch</span></p>
+          <a class="more" href="#">see it &rarr;</a>
+        </article>
+        <article class="card letter tilt-right">
+          <span class="tape tape-left" aria-hidden="true"></span><span class="tape tape-right" aria-hidden="true"></span>
+          <p class="label">02 &middot; 2026</p>
+          <h3>Boop</h3>
+          <p>A pet-care assistant built on my MiniGPT, fine-tuned on pet-care questions, with RAG over Bangladesh's Animal Welfare Act 2019.</p>
+          <p class="chips"><span>fine-tuning</span><span>RAG</span></p>
+          <a class="more" href="#">see it &rarr;</a>
+        </article>
+        <article class="card letter tilt-left">
+          <span class="tape tape-left" aria-hidden="true"></span><span class="tape tape-right" aria-hidden="true"></span>
+          <p class="label">03 &middot; 2025</p>
+          <h3>BideshBot</h3>
+          <p>A website that helps Bangladeshi students find scholarships abroad, with a matching engine, saved scholarships and side-by-side comparison.</p>
+          <p class="chips"><span>Flask</span><span>SQLAlchemy</span><span>SQLite</span></p>
+          <a class="more" href="#">see it &rarr;</a>
+        </article>
+        <article class="card letter tilt-right">
+          <span class="tape tape-left" aria-hidden="true"></span><span class="tape tape-right" aria-hidden="true"></span>
+          <p class="label">04 &middot; in progress</p>
+          <h3>1B model</h3>
+          <p>My personal goal: train a GPT with about one billion parameters, from scratch.</p>
+          <p class="chips"><span>PyTorch</span><span>training</span></p>
+          <a class="more" href="https://github.com/nihrin29">follow along &rarr;</a>
+        </article>
+      </div>
+    </div>
+
+    <!-- SIDES OF ME: aka-style tall solid panels side by side, one per side of me -->
+    <div class="sides" id="sides">
+      <div class="side-panel sp-khaki">
+        <p class="label">01</p>
+        <h3>the coder</h3>
+        <p>Python, PyTorch and a lot of late nights. Building AI from the ground up is my favourite kind of puzzle.</p>
+      </div>
+      <div class="side-panel sp-pink">
+        <p class="label">02</p>
+        <h3>the singer</h3>
+        <p>Slow songs and rock. Oasis and The Killers on repeat.</p>
+      </div>
+      <div class="side-panel sp-photo">
+        <img src="images/me-ukulele.webp" alt="Drawing of Nahrin playing the ukulele in a sunny room, with a sleeping cat">
+        <div class="sp-text">
+          <p class="label">03</p>
+          <h3>the ukulele player</h3>
+        </div>
+      </div>
+      <div class="side-panel sp-teal">
+        <p class="label">04</p>
+        <h3>the rescuer</h3>
+        <p>I've worked with an animal-welfare NGO, and I help sick street dogs and kittens. My favourite story: a street puppy I helped get adopted is now big, healthy and very happy.</p>
+        <p class="quote">Don't shop, adopt.</p>
+      </div>
+    </div>
+
+    <!-- SAY HI: one last letter -->
+    <div class="band band-khaki" id="contact">
+      <article class="card letter tilt-left">
+        <span class="tape tape-left" aria-hidden="true"></span><span class="tape tape-right" aria-hidden="true"></span>
+        <p class="label">say hi</p>
+        <h2>Let's talk.</h2>
+        <p>I'm quiet at first, but I love a good conversation about AI, animals or music.</p>
+        <p class="links">
+          <a href="https://github.com/nihrin29">GitHub</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">Email</a>
+        </p>
+      </article>
+    </div>
+
+    <footer class="p2-foot">nahrin &middot; 2026</footer>
+  </section>
+
+  <script src="light.js"></script>
+  <script src="transition.js"></script>
+</body>
+</html>

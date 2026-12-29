@@ -1,0 +1,7 @@
+# notes and references that are only for me, not part of the site
+references/
+gemini-brief.txt
+# original pictures before recolouring / cutting out
+images/*-original.*
+# old pond experiment, not used any more
+pond.js

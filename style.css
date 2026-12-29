@@ -332,7 +332,10 @@ h1 em { color: var(--red); }
   .menu { margin-top: 1.2rem; flex-direction: row; flex-wrap: wrap; gap: 1rem; }
   .strip { flex: 0 0 10px; }
   .stage { min-height: 90vh; }
-  .hello { left: 1.2rem; right: 1.2rem; top: 1.5rem; }
+  .hello { left: 1.2rem; right: auto; top: 1.5rem; bottom: auto; max-width: 15rem; }   /* only as tall as its text */
   .me { height: auto; width: 100%; }
   .desk { display: none; }
+  /* under the room: just the yellow, full width (no beige column or strips) */
+  .pond .pond-khaki, .pond .strip { display: none; }
+  .pond::before { left: 0; }
 }

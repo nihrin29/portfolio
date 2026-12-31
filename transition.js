@@ -164,8 +164,12 @@ function play() {
   // people who turn off motion in their settings go straight to page 2
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     showPage2();
+    window.sound && sound.pop();
     return;
   }
+
+  const sfx = window.sound;                              // the sounds (sound.js)
+  sfx && sfx.splash();                                   // a hand touching the water as the room melts
 
   const W = canvas.width = window.innerWidth;
   const H = canvas.height = window.innerHeight;
@@ -201,6 +205,7 @@ function play() {
   home.style.filter = "url(#liquify)";
   water.classList.add("on");
   let lastWake = 0, divePoint = null, opened = false;
+  let bubbled = false;                                  // so the bubbles play only once
   const t0 = performance.now();
 
   function frame(now) {
@@ -218,6 +223,7 @@ function play() {
     caustics.setAttribute("baseFrequency", `${0.011 + Math.sin(t * 0.7) * 0.0015} ${0.016 + Math.cos(t * 0.5) * 0.002}`);
 
     // EMERGE: a tiny fish swims out of my sweater and grows as it goes
+    if (t >= 0.9 && !bubbled) { sfx && sfx.bubbles(7); bubbled = true; }
     if (t >= 0.9 && t < 2.6) {
       blobScale = lerp(0.2, 1, ease(step(t, 0.9, 2.2)));
       const p = ease(step(t, 0.9, 2.6));
@@ -249,7 +255,11 @@ function play() {
         if (t - lastWake > 0.35) { addRipple(spine[2].x, spine[2].y, t, 0.6); lastWake = t; }
       } else {
         // DIVE: keep going forward a bit and sink (it fades), leaving one big ripple
-        if (!divePoint) { divePoint = { x: spine[0].x, y: spine[0].y }; addRipple(divePoint.x, divePoint.y, t, 2); }
+        if (!divePoint) {
+          divePoint = { x: spine[0].x, y: spine[0].y };
+          addRipple(divePoint.x, divePoint.y, t, 2);
+          sfx && sfx.splash(0.6);                        // a small splash as it dives
+        }
         const dir = Math.atan2(spine[0].y - spine[2].y, spine[0].x - spine[2].x);
         target = { x: spine[0].x + Math.cos(dir) * 3, y: spine[0].y + Math.sin(dir) * 3 };
       }
@@ -270,7 +280,7 @@ function play() {
     // OPEN: page 2 opens inside a circle that grows out of the dive ripple
     const o = ease(step(t, 5.3, 6.1));
     if (divePoint && o > 0) {
-      if (!opened) { openPage2Over(); opened = true; }
+      if (!opened) { openPage2Over(); opened = true; sfx && sfx.pop(); }   // "here is page 2"
       const rMax = Math.hypot(W, H);
       page2.style.clipPath = `circle(${(o * rMax).toFixed(0)}px at ${divePoint.x}px ${divePoint.y}px)`;
     }

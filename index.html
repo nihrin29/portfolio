@@ -7,7 +7,7 @@
   <!-- Fonts: Fraunces (soft serif for headings) and Inter (clean text) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -79,6 +79,9 @@
     <!-- one yellow block with the lavender fish print -->
     <div class="pond-yellow"><p class="pond-hint">click the room &uarr;</p></div>
   </div>
+
+  <!-- turns all the sounds on or off (see sound.js) -->
+  <button class="sound-btn" id="soundBtn" type="button" aria-pressed="true">&#9834; sound on</button>
 
   <!-- the water that the room melts into, with the leaf-fish drawn on a canvas (see transition.js) -->
   <div class="water" id="water" aria-hidden="true">
@@ -222,7 +225,8 @@
     <footer class="p2-foot">nahrin &middot; 2026</footer>
   </section>
 
-  <script src="light.js?v=2"></script>
-  <script src="transition.js?v=2"></script>
+  <script src="sound.js?v=5"></script>
+  <script src="light.js?v=5"></script>
+  <script src="transition.js?v=5"></script>
 </body>
 </html>

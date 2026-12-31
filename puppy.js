@@ -60,6 +60,7 @@
     })();
   }
 
-  house.addEventListener("mouseenter", wake);
-  house.addEventListener("click", wake);      // phones have no hover, so a tap works too
+  // the puppy wakes when the mouse comes onto the whole "rescuer" panel, not only the dog house
+  panel.addEventListener("mouseenter", wake);
+  panel.addEventListener("click", wake);      // phones have no hover, so a tap on the panel works too
 }

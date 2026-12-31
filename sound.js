@@ -148,6 +148,22 @@ window.sound = (() => {
   }
 
   // ---------- page 2 ----------
+  // chime: two soft, quiet music-box notes, rising a little (used when the puppy settles back to sleep).
+  // Gentler than pop(): lower volume, slow fade, notes that fit the background music.
+  function chime() {
+    if (!ac) return;
+    const t = ac.currentTime;
+    [[659.3, 0], [784.0, 0.14]].forEach(([f, delay]) => {   // E5 then G5
+      const o = ac.createOscillator();
+      o.type = "sine";
+      o.frequency.value = f;
+      const g = ac.createGain();
+      envelope(g, t + delay, 0.035, 0.02, 0.9);
+      o.connect(g); g.connect(master);
+      o.start(t + delay); o.stop(t + delay + 1);
+    });
+  }
+
   function pop() {
     if (!ac) return;
     const t = ac.currentTime;
@@ -193,5 +209,5 @@ window.sound = (() => {
   ["pointerdown", "keydown", "touchend"].forEach((ev) =>
     addEventListener(ev, () => { start(); ac.resume().then(() => { if (on) music(); showButton(); }); }, { once: true }));
 
-  return { splash, bubbles, pop, swell, fadeOut, musicBack };
+  return { splash, bubbles, pop, chime, swell, fadeOut, musicBack };
 })();

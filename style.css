@@ -400,8 +400,24 @@ a.tag:hover { background: var(--red); }
 .boop-b { align-self: flex-start; background: #fff; border: 1px solid #F3E3D9; border-bottom-left-radius: 4px; }
 .chat-note { text-align: center; font-size: 0.65rem; color: #8A6A5A; margin-top: 0.2rem; }
 .boop-text em { color: #D85A30; }
+/* the Boop cat logo next to the heading, gently bobbing */
+.boop-head-logo { height: 1.5em; vertical-align: -0.35em; margin-left: 0.15em; transform-origin: 50% 100%; animation: boop-bob 2.6s ease-in-out infinite; }
+@keyframes boop-bob { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-5px) rotate(4deg); } }
 
 /* ---------- FOOTER: my signature and the links ---------- */
+/* ---------- THE RESCUER'S PUPPY ---------- */
+/* the dog house sits in the empty top-right corner of the rescuer panel */
+.dog-house { position: absolute; top: 1.4rem; right: 1rem; width: 110px; z-index: 2; background: none; border: 0; padding: 0; cursor: pointer; }
+/* all 8 drawings sit on top of each other; only the "on" one shows, and they fade into each other */
+.dog-house { aspect-ratio: 420 / 405; }
+.dog-house img { position: absolute; inset: 0; width: 100%; opacity: 0; }
+.dog-house img.on { opacity: 1; z-index: 2; transition: opacity 0.09s linear; }   /* fades in on top */
+.dog-house img.under { opacity: 1; z-index: 1; }                                   /* the old one, still solid below */
+/* always keep room at the top of the panel for the house, so the text can never slide up under it */
+.sp-teal { padding-top: 10rem; }
+.pup-heart { position: absolute; color: var(--red); font-size: 1.3rem; pointer-events: none; animation: heart-up 1.2s ease-out forwards; }
+@keyframes heart-up { to { transform: translateY(-50px) scale(1.3); opacity: 0; } }
+
 /* ---------- SAY HI TO THE FISH ---------- */
 .say-hi { background: #d9e6e4; text-align: center; padding: 5.5rem 1.5rem 3rem; }
 .say-hi h2 { font-family: var(--heading); font-weight: 400; font-size: 2.6rem; margin: 0.3rem 0 0.6rem; }
@@ -478,6 +494,8 @@ a.tag:hover { background: var(--red); }
   .statement { padding: 5rem 1.4rem; }
   .boop-show { gap: 2.5rem; padding: 4rem 1.4rem; }
   .side-panel:hover { transform: none; box-shadow: none; }   /* no hover lift on touch screens */
+  .sp-teal { padding-top: 13rem; }                 /* room above the text for the dog house and the puppy's lap */
+  .dog-house { width: 110px; top: 1.4rem; right: 1rem; }
   .say-fish { width: 110px; }
   @keyframes swim {
     0%   { left: 2%;  transform: scaleX(1); }  48% { left: calc(98% - 110px); transform: scaleX(1); }

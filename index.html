@@ -7,7 +7,7 @@
   <!-- Fonts: Fraunces (soft serif for headings) and Inter (clean text) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500&family=Shippori+Mincho:wght@500;700&family=DM+Serif+Display:ital@0;1&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=27">
 </head>
 <body>
 
@@ -192,7 +192,7 @@
     <div class="boop-show" id="boopShow">
       <div class="boop-text">
         <p class="label">a closer look</p>
-        <h2>Meet <em>Boop</em>.</h2>
+        <h2>Meet <em>Boop</em>. <img class="boop-head-logo" src="images/boop-logo.svg" alt="Boop logo"></h2>
         <p>Wondering how artificial intelligence really works was the first time I felt <em>truly interested in computer science</em>. So I built <em>my own GPT</em> from scratch to find out. I also care a lot about <em>animals</em>.</p>
         <p>Boop is where that curiosity meets that love: a pet-care helper that runs on the GPT I trained.</p>
       </div>
@@ -226,6 +226,18 @@
         </div>
       </div>
       <div class="side-panel sp-teal">
+        <!-- a puppy sleeps in the dog house; hover (or tap) and it wakes, looks around,
+             licks its paw and goes back to sleep. 8 drawings faded one into the next (puppy.js) -->
+        <button class="dog-house" id="dogHouse" type="button" aria-label="Wake the puppy">
+          <img src="images/hs-1.webp" alt="" class="on">
+          <img src="images/hs-2.webp" alt="">
+          <img src="images/hs-3.webp" alt="">
+          <img src="images/hs-4.webp" alt="">
+          <img src="images/hs-5.webp" alt="">
+          <img src="images/hs-6.webp" alt="">
+          <img src="images/hs-7.webp" alt="">
+          <img src="images/hs-8.webp" alt="">
+        </button>
         <p class="label">04</p>
         <h3>the rescuer</h3>
         <p>I've worked with an animal-welfare NGO, and I help sick street dogs and kittens. My favourite story: a street puppy I helped get adopted is now big, healthy and very happy.</p>
@@ -262,9 +274,10 @@
     </footer>
   </section>
 
-  <script src="sound.js?v=12"></script>
-  <script src="light.js?v=12"></script>
-  <script src="transition.js?v=12"></script>
-  <script src="reveal.js?v=12"></script>
+  <script src="sound.js?v=27"></script>
+  <script src="light.js?v=27"></script>
+  <script src="transition.js?v=27"></script>
+  <script src="reveal.js?v=27"></script>
+  <script src="puppy.js?v=27"></script>
 </body>
 </html>

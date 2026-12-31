@@ -65,8 +65,14 @@
   copyBtn.addEventListener("click", async () => {
     const email = copyBtn.dataset.email;
     if (!email) { copyBtn.textContent = "email coming soon"; return; }
-    await navigator.clipboard.writeText(email);
-    copyBtn.textContent = "copied!";
+    try {
+      await navigator.clipboard.writeText(email);
+      copyBtn.textContent = "copied!";
+    } catch (e) {
+      // some browsers block copying; then just show the address so it can be copied by hand
+      copyBtn.textContent = email;
+      return;
+    }
     setTimeout(() => { copyBtn.textContent = "Copy email"; }, 1800);
   });
 

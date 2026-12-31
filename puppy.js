@@ -53,7 +53,7 @@
     busy = true;
     let i = 0;
     (function next() {
-      if (i === story.length) { busy = false; heart(); window.sound && sound.chime(); return; }
+      if (i === story.length) { busy = false; heart(); return; }
       const [n, ms] = story[i++];
       show(n);
       setTimeout(next, ms);

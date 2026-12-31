@@ -236,7 +236,15 @@ h1 em { color: var(--red); }
 }
 @media (prefers-reduced-motion: reduce) {
   .pond-hint { animation: none; }
+  /* the newer moving bits stay still too */
+  .say-fish, .say-fish img, .boop-head-logo { animation: none; }
+  .say-fish { left: 10%; }
+  .dog-house img.on { transition: none; }
 }
+/* the hint is a real button now (so the keyboard can reach it); keep it looking like the paper label */
+button.pond-hint { border: 0; cursor: pointer; }
+/* a clear ring when the keyboard is on a button or link */
+a:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 4px; }
 
 /* ---------- SOUND ON/OFF BUTTON: a small paper tag in the corner ---------- */
 .sound-btn {

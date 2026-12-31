@@ -166,7 +166,9 @@ window.sound = (() => {
   // ---------- the on/off button ----------
   const btn = document.getElementById("soundBtn");
   function showButton() {
-    btn.textContent = on ? "♪ sound on" : "♪ sound off";
+    // until the browser actually lets sound play, say so honestly instead of "sound on"
+    const playing = ac && ac.state === "running";
+    btn.textContent = !on ? "♪ sound off" : playing ? "♪ sound on" : "♪ tap for sound";
     btn.setAttribute("aria-pressed", on);
   }
   btn.addEventListener("click", (e) => {
@@ -185,11 +187,11 @@ window.sound = (() => {
   function wake() { start(); if (on && ac.state === "running") music(); }
   try {
     start();
-    if (ac.state === "running") { if (on) music(); }
-    else ac.resume().then(() => { if (on && ac.state === "running") music(); }).catch(() => {});
+    if (ac.state === "running") { if (on) music(); showButton(); }
+    else ac.resume().then(() => { if (on && ac.state === "running") music(); showButton(); }).catch(() => {});
   } catch (e) {}
   ["pointerdown", "keydown", "touchend"].forEach((ev) =>
-    addEventListener(ev, () => { start(); ac.resume().then(() => { if (on) music(); }); }, { once: true }));
+    addEventListener(ev, () => { start(); ac.resume().then(() => { if (on) music(); showButton(); }); }, { once: true }));
 
   return { splash, bubbles, pop, swell, fadeOut, musicBack };
 })();

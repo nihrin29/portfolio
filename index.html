@@ -6,8 +6,8 @@
   <title>Nahrin · Portfolio</title>
   <!-- Fonts: Fraunces (soft serif for headings) and Inter (clean text) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500&family=Shippori+Mincho:wght@500;700&family=Instrument+Serif:ital@0;1&family=Caveat:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -31,14 +31,15 @@
 
     <!-- left panel (lavender): who I am + the menu -->
     <aside class="panel side">
-      <p class="small">nahrin<br>cse student &amp;<br>ai learner</p>
-      <span class="tag">ULAB · 2026</span>
+      <!-- every piece of text here is a link: it plays the fish transition, then jumps to that part of page 2 -->
+      <a class="small go" href="#about" data-go="about">nahrin<br>cse student &amp;<br>ai learner</a>
+      <a class="tag go" href="#about" data-go="about">ULAB · 2026</a>
 
       <nav class="menu">
-        <a href="#about">about</a>
-        <a href="#projects">projects</a>
-        <a href="#sides">sides of me</a>
-        <a href="#contact">say hi</a>
+        <a class="go" href="#about" data-go="about">about</a>
+        <a class="go" href="#projects" data-go="projects">projects</a>
+        <a class="go" href="#sides" data-go="sides">sides of me</a>
+        <a class="go" href="#contact" data-go="contact">say hi</a>
       </nav>
     </aside>
 
@@ -103,9 +104,9 @@
   <section class="page2" id="page2">
 
     <!-- top bar: small quiet text in the corners, like aka -->
-    <header class="p2-top">
-      <p class="small">nahrin<br>cse student &amp;<br>ai learner</p>
-      <span class="tag">ULAB · 2026</span>
+    <header class="p2-top" id="top">
+      <a class="small" href="#top">nahrin<br>cse student &amp;<br>ai learner</a>
+      <a class="tag" href="#about">ULAB · 2026</a>
       <nav class="p2-menu">
         <a href="#about">about</a>
         <a href="#projects">projects</a>
@@ -123,8 +124,8 @@
         <p class="label">about</p>
         <h2>The girl behind the <em>fish</em>.</h2>
         <p>I'm a third-year Computer Science &amp; Engineering student at the University of Liberal Arts Bangladesh (ULAB).</p>
-        <p>For a long time I wasn't proud of my CS skills. Then I built my own GPT from scratch, and that changed how I see myself. Now AI is the thing I can't stop learning about.</p>
-        <p>I'm an introvert with a switch: quiet at first, then I talk a lot. I'm a good listener, and I love details.</p>
+        <p>For a long time I wasn't proud of my CS skills. Then I built <em>my own GPT from scratch</em>, and that changed how I see myself. Now AI is the thing I can't stop learning about.</p>
+        <p>I'm an <em>introvert with a switch</em>: quiet at first, then I talk a lot. I'm a good listener, and I love details.</p>
         <p class="facts">English &amp; Bangla &middot; Dhaka, Bangladesh</p>
       </article>
 
@@ -141,6 +142,11 @@
       </article>
     </div>
 
+    <!-- STATEMENT: big words that go from light to dark as you scroll (reveal.js) -->
+    <div class="statement">
+      <p class="speak">Most of what I make starts with something I care about: <em>animals</em>, <em>music</em>, and finding out how things really work.</p>
+    </div>
+
     <!-- PROJECTS: four letters taped on a grey-teal wall -->
     <div class="band band-teal" id="projects">
       <p class="band-title">projects</p>
@@ -149,7 +155,7 @@
           <span class="tape tape-left" aria-hidden="true"></span><span class="tape tape-right" aria-hidden="true"></span>
           <p class="label">01 &middot; 2026</p>
           <h3>MiniGPT</h3>
-          <p>A 98.6M-parameter GPT language model I built and trained from scratch, following Karpathy's "Let's build GPT".</p>
+          <p>A <em>98.6M-parameter</em> GPT language model I built and trained <em>from scratch</em>, following Karpathy's "Let's build GPT".</p>
           <p class="chips"><span>Python</span><span>PyTorch</span></p>
           <a class="more" href="#">see it &rarr;</a>
         </article>
@@ -157,7 +163,7 @@
           <span class="tape tape-left" aria-hidden="true"></span><span class="tape tape-right" aria-hidden="true"></span>
           <p class="label">02 &middot; 2026</p>
           <h3>Boop</h3>
-          <p>A pet-care assistant built on my MiniGPT, fine-tuned on pet-care questions, with RAG over Bangladesh's Animal Welfare Act 2019.</p>
+          <p>A pet-care assistant built on my MiniGPT, fine-tuned on pet-care questions, with RAG over Bangladesh's <em>Animal Welfare Act 2019</em>.</p>
           <p class="chips"><span>fine-tuning</span><span>RAG</span></p>
           <a class="more" href="#">see it &rarr;</a>
         </article>
@@ -165,7 +171,7 @@
           <span class="tape tape-left" aria-hidden="true"></span><span class="tape tape-right" aria-hidden="true"></span>
           <p class="label">03 &middot; 2025</p>
           <h3>BideshBot</h3>
-          <p>A website that helps Bangladeshi students find scholarships abroad, with a matching engine, saved scholarships and side-by-side comparison.</p>
+          <p>A website that helps Bangladeshi students find <em>scholarships abroad</em>, with a matching engine, saved scholarships and side-by-side comparison.</p>
           <p class="chips"><span>Flask</span><span>SQLAlchemy</span><span>SQLite</span></p>
           <a class="more" href="#">see it &rarr;</a>
         </article>
@@ -173,10 +179,30 @@
           <span class="tape tape-left" aria-hidden="true"></span><span class="tape tape-right" aria-hidden="true"></span>
           <p class="label">04 &middot; in progress</p>
           <h3>1B model</h3>
-          <p>My personal goal: train a GPT with about one billion parameters, from scratch.</p>
+          <p>My personal goal: train a GPT with about <em>one billion parameters</em>, from scratch.</p>
           <p class="chips"><span>PyTorch</span><span>training</span></p>
           <a class="more" href="https://github.com/nihrin29">follow along &rarr;</a>
         </article>
+      </div>
+    </div>
+
+    <!-- BOOP ON A PHONE: the phone rises and grows as you scroll to it (reveal.js).
+         The chat inside is a sample; swap in a real Boop screenshot later. -->
+    <div class="boop-show" id="boopShow">
+      <div class="boop-text">
+        <p class="label">a closer look</p>
+        <h2>Boop, <em>pocket-sized</em>.</h2>
+        <p>A pet-care helper that runs on the GPT I trained myself, and checks Bangladesh's animal welfare law before it answers.</p>
+      </div>
+      <div class="phone" id="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <p class="chat-title">Boop</p>
+          <p class="bubble me-b">My street kitten keeps sneezing. What should I do?</p>
+          <p class="bubble boop-b">Keep her warm and dry, and make sure she is eating. If the sneezing lasts more than a few days or her eyes get crusty, take her to a vet.</p>
+          <p class="bubble me-b">Thank you!</p>
+          <p class="chat-note">sample chat</p>
+        </div>
       </div>
     </div>
 
@@ -222,11 +248,25 @@
       </article>
     </div>
 
-    <footer class="p2-foot">nahrin &middot; 2026</footer>
+    <footer class="p2-foot">
+      <p class="sign">Nahrin</p>
+      <p class="sign-line"><em>Dhaka, humming between commits.</em></p>
+      <nav class="foot-links">
+        <a href="#top">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#sides">Sides of me</a>
+      </nav>
+      <nav class="foot-links">
+        <a href="https://github.com/nihrin29">GitHub</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">X</a>
+        <button class="copy-email" type="button" data-email="">Copy email</button>
+      </nav>
+      <p class="foot-small">&copy; 2026 &middot; Nabila Nahrin &middot; Dhaka</p>
+    </footer>
   </section>
 
-  <script src="sound.js?v=5"></script>
-  <script src="light.js?v=5"></script>
-  <script src="transition.js?v=5"></script>
+  <script src="sound.js?v=8"></script>
+  <script src="light.js?v=8"></script>
+  <script src="transition.js?v=8"></script>
+  <script src="reveal.js?v=8"></script>
 </body>
 </html>

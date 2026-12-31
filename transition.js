@@ -164,6 +164,7 @@ function play() {
   // people who turn off motion in their settings go straight to page 2
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     showPage2();
+    jumpToTarget();
     window.sound && sound.pop();
     return;
   }
@@ -297,11 +298,21 @@ function openPage2Over() {
   Object.assign(page2.style, { position: "fixed", inset: "0", zIndex: "45", clipPath: "circle(0px at 50% 50%)" });
 }
 
+// where on page 2 to go once it opens (set when a menu link on the room is clicked)
+let goAfter = null;
+
 function showPage2() {
   home.style.display = "none";
   pond.style.display = "none";
   page2.classList.add("on");
   window.scrollTo(0, 0);
+}
+// after page 2 is fully in place, glide down to the part the visitor asked for
+function jumpToTarget() {
+  if (!goAfter) return;
+  const target = document.getElementById(goAfter);
+  goAfter = null;
+  if (target) setTimeout(() => target.scrollIntoView({ behavior: "smooth" }), 150);
 }
 
 function finish() {
@@ -315,6 +326,7 @@ function finish() {
   melt.setAttribute("scale", 0);
   me.style.opacity = "";
   playing = false;
+  jumpToTarget();
 }
 
 // go back to the room (no animation for now)
@@ -325,4 +337,13 @@ document.getElementById("back").addEventListener("click", () => {
 });
 
 stage.addEventListener("click", play);
+
+// the text in the room's side panel (name, tag, menu): play the transition, then jump to that part
+document.querySelectorAll(".home .go").forEach((link) => {
+  link.addEventListener("click", (e) => {
+    e.preventDefault();                 // don't jump yet: page 2 is still hidden
+    goAfter = link.dataset.go;
+    play();
+  });
+});
 pond.addEventListener("click", play);          // clicking the pond works too

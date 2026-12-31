@@ -32,6 +32,74 @@
   wrapWords(speak);
   const words = [...speak.querySelectorAll(".w")];
 
+  // ---------- 1b. little tricks on two of the words ----------
+  const animalsWord = speak.querySelector(".animals");
+  const howWord = speak.querySelector(".how");
+  let pawsDone = false, scrambleDone = false;
+
+  // "animals": a few tiny paw prints walk out from the word and fade away
+  const PAW = '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="6.2" r="2.3"/><circle cx="14.5" cy="6.2" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></svg>';
+  let pawBusy = false;
+  function paws() {
+    if (pawBusy || reduce) return;
+    pawBusy = true;
+    const box = speak.getBoundingClientRect(), a = animalsWord.getBoundingClientRect();
+    for (let i = 0; i < 6; i++) {
+      const p = document.createElement("span");
+      p.className = "paw";
+      p.innerHTML = PAW;
+      // they walk to the right in the empty space under the sentence, starting below "animals",
+      // left-right-left like real steps (inside the text they would sit on top of the letters)
+      p.style.left = (a.left - box.left + i * a.width * 0.3) + "px";
+      p.style.top = (box.height + 12 + (i % 2 ? 12 : 0)) + "px";
+      p.style.animationDelay = i * 0.16 + "s";
+      speak.append(p);
+      setTimeout(() => p.remove(), 2200 + i * 160);
+    }
+    setTimeout(() => { pawBusy = false; }, 1400);
+  }
+
+  // "how things really work": the letters turn into code-like symbols for a moment,
+  // then settle back one by one from left to right, like opening something up to look inside
+  const SYMBOLS = "01{}<>/=+*_#;";
+  let scrambleBusy = false;
+  function scramble() {
+    if (scrambleBusy || reduce) return;
+    scrambleBusy = true;
+    const parts = [...howWord.querySelectorAll(".w")];
+    const real = parts.map((w) => w.textContent);
+    const total = real.join(" ").length;
+    const start = performance.now(), DUR = 900;
+    (function tick(now) {
+      const done = Math.floor(((now - start) / DUR) * total);   // how many letters have settled so far
+      let n = 0;
+      parts.forEach((w, i) => {
+        w.textContent = [...real[i]].map((ch) => (n++ < done ? ch : SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)])).join("");
+        n++;                                                        // the space between words
+      });
+      if (now - start < DUR) requestAnimationFrame(tick);
+      else { parts.forEach((w, i) => { w.textContent = real[i]; }); scrambleBusy = false; }
+    })(start);
+  }
+
+  // hovering (or tapping) the words plays them again
+  animalsWord.addEventListener("mouseenter", paws);
+  animalsWord.addEventListener("click", paws);
+  howWord.addEventListener("mouseenter", scramble);
+  howWord.addEventListener("click", scramble);
+
+  // ---------- 1c. a soft light that follows the mouse over the statement ----------
+  const statement = document.querySelector(".statement");
+  if (!reduce && matchMedia("(hover: hover)").matches) {
+    statement.addEventListener("pointermove", (e) => {
+      const r = statement.getBoundingClientRect();
+      statement.style.setProperty("--mx", e.clientX - r.left + "px");
+      statement.style.setProperty("--my", e.clientY - r.top + "px");
+      statement.classList.add("lamp");
+    });
+    statement.addEventListener("pointerleave", () => statement.classList.remove("lamp"));
+  }
+
   const phone = document.getElementById("phone");
   const boop = document.getElementById("boopShow");
 
@@ -42,6 +110,13 @@
     words.forEach((w) => {
       w.classList.toggle("lit", reduce || w.getBoundingClientRect().top < vh * 0.7);
     });
+    // the first time "animals" and "how things really work" light up, they play their little trick once
+    // (only when the statement is really on screen: while page 2 is hidden its size is 0)
+    const sr = speak.getBoundingClientRect();
+    if (!reduce && sr.height > 0 && sr.bottom > 0 && sr.top < vh) {
+      if (!pawsDone && animalsWord && animalsWord.querySelector(".w.lit")) { pawsDone = true; paws(); }
+      if (!scrambleDone && howWord && howWord.querySelector(".w:last-child.lit")) { scrambleDone = true; scramble(); }
+    }
 
     // the Boop card: 0 when its section just appears at the bottom, 1 when the section is in the middle
     const r = boop.getBoundingClientRect();

@@ -373,8 +373,22 @@ a.tag:hover { background: var(--red); }
   font-family: var(--display); font-weight: 500; font-size: clamp(2rem, 4vw, 3.3rem); line-height: 1.2;
   color: var(--ink);
 }
-.speak .w { opacity: 0.15; transition: opacity 0.25s; }   /* each word starts faint (reveal.js) */
-.speak .w.lit { opacity: 1; }
+/* each word starts faint and a little low, and rises into place as it darkens (reveal.js) */
+.speak .w { display: inline-block; opacity: 0.15; transform: translateY(0.25em); transition: opacity 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.speak .w.lit { opacity: 1; transform: none; }
+.speak { position: relative; }
+.speak .animals, .speak .how { cursor: default; }
+.speak .how .w { font-variant-numeric: tabular-nums; }
+/* the paw prints that walk out of "animals" */
+.paw { position: absolute; width: 0.5em; height: 0.5em; fill: var(--red); opacity: 0; pointer-events: none; animation: paw-step 1.8s ease-out forwards; }
+.paw svg { width: 100%; height: 100%; display: block; transform: rotate(90deg); }
+@keyframes paw-step { 0% { opacity: 0; transform: scale(0.6); } 15% { opacity: 0.7; transform: scale(1); } 70% { opacity: 0.5; } 100% { opacity: 0; } }
+/* the soft light that follows the mouse */
+.statement { position: relative; transition: background-color 0.3s; }
+.statement.lamp { background: radial-gradient(circle 220px at var(--mx) var(--my), #fff3dc 0%, rgba(255, 243, 220, 0) 70%), var(--paper); }
+@media (prefers-reduced-motion: reduce) {
+  .speak .w { transform: none; transition: none; }
+}
 .speak em { font-style: italic; color: var(--red); }
 
 /* ---------- BOOP: a chat card in Boop's own colours (from the Boop app) ---------- */

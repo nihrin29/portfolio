@@ -6,8 +6,8 @@
   <title>Nahrin · Portfolio</title>
   <!-- Fonts: Fraunces (soft serif for headings) and Inter (clean text) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500&family=Shippori+Mincho:wght@500;700&family=Instrument+Serif:ital@0;1&family=Caveat:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500&family=Shippori+Mincho:wght@500;700&family=DM+Serif+Display:ital@0;1&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 
@@ -163,7 +163,7 @@
           <span class="tape tape-left" aria-hidden="true"></span><span class="tape tape-right" aria-hidden="true"></span>
           <p class="label">02 &middot; 2026</p>
           <h3>Boop</h3>
-          <p>A pet-care assistant built on my MiniGPT, fine-tuned on pet-care questions, with RAG over Bangladesh's <em>Animal Welfare Act 2019</em>.</p>
+          <p>A pet-care assistant built on my MiniGPT, <em>fine-tuned on pet-care questions</em>.</p>
           <p class="chips"><span>fine-tuning</span><span>RAG</span></p>
           <a class="more" href="#">see it &rarr;</a>
         </article>
@@ -186,23 +186,23 @@
       </div>
     </div>
 
-    <!-- BOOP ON A PHONE: the phone rises and grows as you scroll to it (reveal.js).
+    <!-- BOOP: a little Boop chat card in Boop's own colours, with its cat logo.
+         It tilts up into place like a note as you scroll to it (reveal.js).
          The chat inside is a sample; swap in a real Boop screenshot later. -->
     <div class="boop-show" id="boopShow">
       <div class="boop-text">
         <p class="label">a closer look</p>
-        <h2>Boop, <em>pocket-sized</em>.</h2>
-        <p>A pet-care helper that runs on the GPT I trained myself, and checks Bangladesh's animal welfare law before it answers.</p>
+        <h2>Meet <em>Boop</em>.</h2>
+        <p>Wondering how artificial intelligence really works was the first time I felt <em>truly interested in computer science</em>. So I built <em>my own GPT</em> from scratch to find out. I also care a lot about <em>animals</em>.</p>
+        <p>Boop is where that curiosity meets that love: a pet-care helper that runs on the GPT I trained.</p>
       </div>
-      <div class="phone" id="phone">
-        <div class="phone-notch"></div>
-        <div class="phone-screen">
-          <p class="chat-title">Boop</p>
-          <p class="bubble me-b">My street kitten keeps sneezing. What should I do?</p>
-          <p class="bubble boop-b">Keep her warm and dry, and make sure she is eating. If the sneezing lasts more than a few days or her eyes get crusty, take her to a vet.</p>
-          <p class="bubble me-b">Thank you!</p>
-          <p class="chat-note">sample chat</p>
-        </div>
+      <div class="boop-card" id="phone">
+        <img class="boop-logo" src="images/boop-logo.svg" alt="Boop logo: a cat face on a speech bubble">
+        <div class="boop-bar"><img src="images/boop-logo.svg" alt=""><span>Boop</span></div>
+        <p class="bubble me-b">My street kitten keeps sneezing. What should I do?</p>
+        <p class="bubble boop-b">Keep her warm and dry, and make sure she is eating. If the sneezing lasts more than a few days or her eyes get crusty, take her to a vet.</p>
+        <p class="bubble me-b">Thank you!</p>
+        <p class="chat-note">sample chat</p>
       </div>
     </div>
 
@@ -234,39 +234,37 @@
     </div>
 
     <!-- SAY HI: one last letter -->
-    <div class="band band-khaki" id="contact">
-      <article class="card letter tilt-left">
-        <span class="tape tape-left" aria-hidden="true"></span><span class="tape tape-right" aria-hidden="true"></span>
-        <p class="label">say hi</p>
-        <h2>Let's talk.</h2>
-        <p>I'm quiet at first, but I love a good conversation about AI, animals or music.</p>
-        <p class="links">
+    <!-- SAY HI: the fish from the transition swims here; click it and it "says" my links -->
+    <div class="say-hi" id="contact">
+      <p class="label">say hi</p>
+      <h2>Say hi to the <em>fish</em>.</h2>
+      <p class="say-sub">I'm quiet at first, but I love a good chat about AI, animals or music. Click the fish.</p>
+      <div class="say-water" id="sayWater">
+        <button class="say-fish" id="sayFish" type="button" aria-label="Say hi to the fish: show my links" aria-expanded="false">
+          <img src="images/fish.png" alt="">
+        </button>
+        <div class="say-bubble" id="sayBubble" hidden>
+          <p>hi! find her here:</p>
           <a href="https://github.com/nihrin29">GitHub</a>
           <a href="#">LinkedIn</a>
-          <a href="#">Email</a>
-        </p>
-      </article>
+          <a href="#">X</a>
+          <button class="copy-email" type="button" data-email="">Copy email</button>
+        </div>
+      </div>
     </div>
 
     <footer class="p2-foot">
-      <p class="sign">Nahrin</p>
-      <p class="sign-line"><em>Dhaka, humming between commits.</em></p>
+      <p class="foot-thanks"><em>Thanks for swimming by.</em></p>
       <nav class="foot-links">
-        <a href="#top">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#sides">Sides of me</a>
+        <a href="#top">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#sides">Sides of me</a><a href="https://github.com/nihrin29">GitHub</a>
       </nav>
-      <nav class="foot-links">
-        <a href="https://github.com/nihrin29">GitHub</a>
-        <a href="#">LinkedIn</a>
-        <a href="#">X</a>
-        <button class="copy-email" type="button" data-email="">Copy email</button>
-      </nav>
-      <p class="foot-small">&copy; 2026 &middot; Nabila Nahrin &middot; Dhaka</p>
+      <p class="foot-small">&copy; 2026 &middot; Nabila Nahrin</p>
     </footer>
   </section>
 
-  <script src="sound.js?v=8"></script>
-  <script src="light.js?v=8"></script>
-  <script src="transition.js?v=8"></script>
-  <script src="reveal.js?v=8"></script>
+  <script src="sound.js?v=12"></script>
+  <script src="light.js?v=12"></script>
+  <script src="transition.js?v=12"></script>
+  <script src="reveal.js?v=12"></script>
 </body>
 </html>

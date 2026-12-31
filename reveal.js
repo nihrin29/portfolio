@@ -32,37 +32,6 @@
   wrapWords(speak);
   const words = [...speak.querySelectorAll(".w")];
 
-  // ---------- 1b. a little trick on "how things really work" ----------
-  const howWord = speak.querySelector(".how");
-  let scrambleDone = false;
-
-  // "how things really work": the letters turn into code-like symbols for a moment,
-  // then settle back one by one from left to right, like opening something up to look inside
-  const SYMBOLS = "01{}<>/=+*_#;";
-  let scrambleBusy = false;
-  function scramble() {
-    if (scrambleBusy || reduce) return;
-    scrambleBusy = true;
-    const parts = [...howWord.querySelectorAll(".w")];
-    const real = parts.map((w) => w.textContent);
-    const total = real.join(" ").length;
-    const start = performance.now(), DUR = 900;
-    (function tick(now) {
-      const done = Math.floor(((now - start) / DUR) * total);   // how many letters have settled so far
-      let n = 0;
-      parts.forEach((w, i) => {
-        w.textContent = [...real[i]].map((ch) => (n++ < done ? ch : SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)])).join("");
-        n++;                                                        // the space between words
-      });
-      if (now - start < DUR) requestAnimationFrame(tick);
-      else { parts.forEach((w, i) => { w.textContent = real[i]; }); scrambleBusy = false; }
-    })(start);
-  }
-
-  // hovering (or tapping) the words plays it again
-  howWord.addEventListener("mouseenter", scramble);
-  howWord.addEventListener("click", scramble);
-
   // ---------- 1c. a soft light that follows the mouse over the statement ----------
   const statement = document.querySelector(".statement");
   if (!reduce && matchMedia("(hover: hover)").matches) {
@@ -85,12 +54,6 @@
     words.forEach((w) => {
       w.classList.toggle("lit", reduce || w.getBoundingClientRect().top < vh * 0.7);
     });
-    // the first time "how things really work" lights up, its letters play their little trick once
-    // (only when the statement is really on screen: while page 2 is hidden its size is 0)
-    const sr = speak.getBoundingClientRect();
-    if (!reduce && sr.height > 0 && sr.bottom > 0 && sr.top < vh) {
-      if (!scrambleDone && howWord && howWord.querySelector(".w:last-child.lit")) { scrambleDone = true; scramble(); }
-    }
 
     // the Boop card: 0 when its section just appears at the bottom, 1 when the section is in the middle
     const r = boop.getBoundingClientRect();

@@ -2,7 +2,7 @@
 //
 // 1. The big statement: every word starts faint and turns dark as you scroll past it,
 //    so it reads like someone saying it to you.
-// 2. The Boop phone: it rises and grows from small to full size as you scroll to it.
+// 2. The Boop card: it rises, grows and straightens as you scroll to it.
 //
 // Both are worked out from where things are on screen, every time you scroll.
 
@@ -43,13 +43,14 @@
       w.classList.toggle("lit", reduce || w.getBoundingClientRect().top < vh * 0.7);
     });
 
-    // the phone: 0 when its section just appears at the bottom, 1 when the section is in the middle
+    // the Boop card: 0 when its section just appears at the bottom, 1 when the section is in the middle
     const r = boop.getBoundingClientRect();
     let p = (vh - r.top) / (vh * 0.75);
     p = Math.min(1, Math.max(0, p));
     if (reduce) p = 1;
     const eased = 1 - Math.pow(1 - p, 3);                  // starts fast, settles gently
-    phone.style.transform = `translateY(${(1 - eased) * 120}px) scale(${0.65 + eased * 0.35})`;
+    // it rises, grows, and straightens from a tilt, like a note being pinned up
+    phone.style.transform = `translateY(${(1 - eased) * 120}px) rotate(${(1 - eased) * -10 - 1.5}deg) scale(${0.7 + eased * 0.3})`;
   }
 
   addEventListener("scroll", update, { passive: true });
@@ -67,5 +68,22 @@
     await navigator.clipboard.writeText(email);
     copyBtn.textContent = "copied!";
     setTimeout(() => { copyBtn.textContent = "Copy email"; }, 1800);
+  });
+
+  // ---------- 4. Say hi to the fish ----------
+  // clicking the fish stops it and shows a speech bubble with my links; click again to let it swim
+  const water = document.getElementById("sayWater");
+  const fish = document.getElementById("sayFish");
+  const bubble = document.getElementById("sayBubble");
+  fish.addEventListener("click", () => {
+    const talking = water.classList.toggle("talking");
+    bubble.hidden = !talking;
+    fish.setAttribute("aria-expanded", talking);
+    if (talking) {
+      // put the bubble above wherever the fish stopped
+      const w = water.getBoundingClientRect(), f = fish.getBoundingClientRect();
+      bubble.style.left = (f.left - w.left + f.width / 2) + "px";
+      window.sound && sound.bubbles(5);
+    }
   });
 }

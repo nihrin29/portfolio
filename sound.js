@@ -7,11 +7,12 @@
 //   pop()    a gentle pop when page 2 opens
 //
 // Browsers don't allow sound until the visitor clicks or taps something,
-// so the music starts on the first click/tap. A small button turns all sound on/off.
+// so the music starts on the first click/tap/key (or right away where the browser allows it). A small button turns all sound on/off.
 
 window.sound = (() => {
   let ac = null;            // the audio "engine" (made on the first click)
   let master = null;        // one volume knob for everything (used by the on/off button)
+  let musicBus = null;      // a second knob only for the music, so it can swell and fade on its own
   let on = localStorage.getItem("sound") !== "off";   // remember the visitor's choice
   let musicStarted = false;
 
@@ -21,6 +22,8 @@ window.sound = (() => {
       master = ac.createGain();
       master.gain.value = on ? 1 : 0;
       master.connect(ac.destination);
+      musicBus = ac.createGain();
+      musicBus.connect(master);
     }
     if (ac.state === "suspended") ac.resume();
   }
@@ -49,7 +52,7 @@ window.sound = (() => {
     g.gain.setValueAtTime(0.0001, t);
     g.gain.linearRampToValueAtTime(0.035, t + 2.5);           // fades in slowly...
     g.gain.linearRampToValueAtTime(0.0001, t + length + 2);   // ...and out slowly
-    filter.connect(g); g.connect(master);
+    filter.connect(g); g.connect(musicBus);
     notes.forEach((f) => {
       [-4, 4].forEach((detune) => {                            // two slightly different copies = warmer
         const o = ac.createOscillator();
@@ -65,7 +68,7 @@ window.sound = (() => {
     o.type = "sine"; o.frequency.value = bell[Math.floor(Math.random() * bell.length)];
     const g = ac.createGain();
     envelope(g, t, 0.025, 0.01, 2.2);
-    o.connect(g); g.connect(master);
+    o.connect(g); g.connect(musicBus);
     o.start(t); o.stop(t + 2.4);
   }
 
@@ -82,6 +85,32 @@ window.sound = (() => {
         next += LEN; i++;
       }
     }, 1000);
+  }
+
+  // ---------- music getting stronger, then fading ----------
+  // swell: when the room is clicked, the music grows louder for the dive
+  function swell() {
+    if (!ac) return;
+    const t = ac.currentTime;
+    musicBus.gain.cancelScheduledValues(t);
+    musicBus.gain.setValueAtTime(musicBus.gain.value, t);
+    musicBus.gain.linearRampToValueAtTime(2.6, t + 2);
+  }
+  // fadeOut: on page 2 the music slowly goes quiet
+  function fadeOut() {
+    if (!ac) return;
+    const t = ac.currentTime;
+    musicBus.gain.cancelScheduledValues(t);
+    musicBus.gain.setValueAtTime(musicBus.gain.value, t);
+    musicBus.gain.linearRampToValueAtTime(0.0001, t + 2.5);
+  }
+  // musicBack: back in the room, the calm music comes back
+  function musicBack() {
+    if (!ac) return;
+    const t = ac.currentTime;
+    musicBus.gain.cancelScheduledValues(t);
+    musicBus.gain.setValueAtTime(musicBus.gain.value, t);
+    musicBus.gain.linearRampToValueAtTime(1, t + 2);
   }
 
   // ---------- water sounds ----------
@@ -151,8 +180,16 @@ window.sound = (() => {
   });
   showButton();
 
-  // the first click or tap anywhere wakes up the sound and starts the music
-  addEventListener("pointerdown", () => { start(); if (on) music(); }, { once: true });
+  // try to start the music as soon as the page opens. Some browsers allow this
+  // (for example if you have visited before); most wait for the first click, tap or key.
+  function wake() { start(); if (on && ac.state === "running") music(); }
+  try {
+    start();
+    if (ac.state === "running") { if (on) music(); }
+    else ac.resume().then(() => { if (on && ac.state === "running") music(); }).catch(() => {});
+  } catch (e) {}
+  ["pointerdown", "keydown", "touchend"].forEach((ev) =>
+    addEventListener(ev, () => { start(); ac.resume().then(() => { if (on) music(); }); }, { once: true }));
 
-  return { splash, bubbles, pop };
+  return { splash, bubbles, pop, swell, fadeOut, musicBack };
 })();

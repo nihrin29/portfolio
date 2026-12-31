@@ -166,11 +166,13 @@ function play() {
     showPage2();
     jumpToTarget();
     window.sound && sound.pop();
+    window.sound && sound.fadeOut();
     return;
   }
 
   const sfx = window.sound;                              // the sounds (sound.js)
   sfx && sfx.splash();                                   // a hand touching the water as the room melts
+  sfx && sfx.swell();                                    // the music grows stronger for the dive
 
   const W = canvas.width = window.innerWidth;
   const H = canvas.height = window.innerHeight;
@@ -281,7 +283,7 @@ function play() {
     // OPEN: page 2 opens inside a circle that grows out of the dive ripple
     const o = ease(step(t, 5.3, 6.1));
     if (divePoint && o > 0) {
-      if (!opened) { openPage2Over(); opened = true; sfx && sfx.pop(); }   // "here is page 2"
+      if (!opened) { openPage2Over(); opened = true; sfx && sfx.pop(); sfx && sfx.fadeOut(); }   // "here is page 2"
       const rMax = Math.hypot(W, H);
       page2.style.clipPath = `circle(${(o * rMax).toFixed(0)}px at ${divePoint.x}px ${divePoint.y}px)`;
     }
@@ -331,6 +333,7 @@ function finish() {
 
 // go back to the room (no animation for now)
 document.getElementById("back").addEventListener("click", () => {
+  window.sound && sound.musicBack();                    // the calm room music comes back
   page2.classList.remove("on");
   home.style.display = "";
   pond.style.display = "";
